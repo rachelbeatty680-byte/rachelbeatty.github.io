@@ -1,143 +1,931 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Website</title>
+
+  <!-- Rachel Beatty -->
+  <title>Rachel Beatty | Spanish Linguistics</title>
+
+  <meta name="description" content="Academic website of Rachel Beatty, researcher in Spanish linguistics.">
+
   <style>
-    /* Basic Reset & Typography */
+    /* =================================
+       COLOR PALETTE
+       Change these values to customize
+    ================================= */
+
+    :root {
+      --turquoise: #247F83;
+      --dark-turquoise: #185E62;
+      --light-turquoise: #E8F3F2;
+
+      --pink: #C77F98;
+      --light-pink: #F8EDF1;
+
+      --background: #FAFAF9;
+      --white: #FFFFFF;
+      --text: #303B40;
+      --muted: #687477;
+      --border: #E4E9E8;
+    }
+
+    /* =================================
+       GENERAL STYLING
+    ================================= */
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.6;
-      color: #333;
-      background-color: #f9f9fb;
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
     }
 
-    /* Navigation Bar */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--background);
+    }
+
+    a {
+      color: var(--turquoise);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--pink);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 30px;
+    }
+
+    section {
+      padding: 75px 0;
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      color: var(--dark-turquoise);
+      margin-bottom: 25px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      margin-bottom: 30px;
+      max-width: 750px;
+    }
+
+    /* =================================
+       NAVIGATION
+    ================================= */
+
     header {
-      background: #24292e;
-      color: #fff;
-      padding: 1rem 2rem;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      max-width: 1100px;
+      margin: auto;
+      padding: 18px 30px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 20px;
     }
-    header h1 {
-      font-size: 1.25rem;
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--dark-turquoise);
     }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
     nav a {
-      color: #fff;
-      text-decoration: none;
-      margin-left: 1.5rem;
-      font-size: 0.95rem;
-    }
-    nav a:hover {
-      text-decoration: underline;
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 800px;
-      margin: 3rem auto;
-      padding: 0 1.5rem;
-    }
-
-    /* Hero Section */
-    .hero {
-      background: #fff;
-      padding: 2.5rem;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-      margin-bottom: 2rem;
-    }
-    .hero h2 {
-      font-size: 2rem;
-      margin-bottom: 0.75rem;
-      color: #111;
-    }
-    .hero p {
-      font-size: 1.1rem;
-      color: #555;
-      margin-bottom: 1.5rem;
-    }
-    .btn {
-      display: inline-block;
-      background: #0969da;
-      color: #fff;
-      padding: 0.6rem 1.2rem;
-      border-radius: 6px;
-      text-decoration: none;
+      color: var(--text);
+      font-size: 0.92rem;
       font-weight: 500;
     }
-    .btn:hover {
-      background: #0550ae;
+
+    nav a:hover {
+      color: var(--pink);
     }
 
-    /* Cards Grid */
-    .grid {
+    /* =================================
+       HERO / HOMEPAGE
+    ================================= */
+
+    .hero {
+      background: linear-gradient(
+        120deg,
+        var(--light-turquoise),
+        var(--light-pink)
+      );
+      padding: 85px 0;
+    }
+
+    .hero-content {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.5rem;
-    }
-    .card {
-      background: #fff;
-      padding: 1.5rem;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-    }
-    .card h3 {
-      margin-bottom: 0.5rem;
-      color: #111;
+      grid-template-columns: 1.5fr 1fr;
+      align-items: center;
+      gap: 60px;
     }
 
-    /* Footer */
+    .hero h1 {
+      font-size: 2.8rem;
+      line-height: 1.2;
+      color: var(--dark-turquoise);
+      margin-bottom: 15px;
+    }
+
+    .hero h2 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--pink);
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin-bottom: 25px;
+    }
+
+    /* EDIT: Replace with your headshot */
+
+    .headshot {
+      width: 100%;
+      max-width: 310px;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 12px;
+      border: 5px solid var(--white);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+      justify-self: center;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--turquoise);
+      color: var(--white);
+      padding: 11px 23px;
+      border-radius: 5px;
+      font-weight: 600;
+      margin-right: 10px;
+      transition: 0.2s;
+    }
+
+    .button:hover {
+      background: var(--dark-turquoise);
+      color: var(--white);
+    }
+
+    .button-outline {
+      background: transparent;
+      border: 1px solid var(--turquoise);
+      color: var(--turquoise);
+    }
+
+    .button-outline:hover {
+      background: var(--turquoise);
+      color: var(--white);
+    }
+
+    /* =================================
+       ABOUT
+    ================================= */
+
+    .about-content {
+      max-width: 850px;
+    }
+
+    .about-content p {
+      margin-bottom: 18px;
+    }
+
+    /* =================================
+       RESEARCH INTERESTS
+    ================================= */
+
+    .research-section {
+      background: var(--light-turquoise);
+    }
+
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+
+    .research-card {
+      background: var(--white);
+      padding: 25px;
+      border-radius: 9px;
+      border-top: 4px solid var(--pink);
+    }
+
+    .research-card h3 {
+      color: var(--dark-turquoise);
+      margin-bottom: 12px;
+    }
+
+    /* =================================
+       RESEARCH PROJECTS
+    ================================= */
+
+    .project {
+      background: var(--white);
+      padding: 25px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .project h3 {
+      color: var(--dark-turquoise);
+      margin-bottom: 10px;
+    }
+
+    .project-meta {
+      color: var(--pink);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .project p {
+      margin-bottom: 12px;
+    }
+
+    .project a {
+      font-weight: 600;
+    }
+
+    /* =================================
+       CONFERENCES & PUBLICATIONS
+    ================================= */
+
+    .academic-list {
+      list-style: none;
+    }
+
+    .academic-list li {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .academic-list strong {
+      color: var(--dark-turquoise);
+    }
+
+    /* =================================
+       CV
+    ================================= */
+
+    .cv-section {
+      background: var(--light-pink);
+    }
+
+    .cv-box {
+      background: var(--white);
+      padding: 35px;
+      border-radius: 9px;
+      max-width: 750px;
+    }
+
+    .cv-box p {
+      margin-bottom: 20px;
+    }
+
+    /* =================================
+       TEACHING
+    ================================= */
+
+    .teaching-content {
+      max-width: 850px;
+    }
+
+    /* =================================
+       CONTACT
+    ================================= */
+
+    .contact-section {
+      background: var(--light-turquoise);
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    /* =================================
+       FOOTER
+    ================================= */
+
     footer {
+      background: var(--dark-turquoise);
+      color: var(--white);
       text-align: center;
-      padding: 2rem;
-      color: #777;
+      padding: 25px;
       font-size: 0.9rem;
     }
+
+    /* =================================
+       MOBILE RESPONSIVENESS
+    ================================= */
+
+    @media (max-width: 750px) {
+
+      .navbar {
+        flex-direction: column;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .headshot {
+        max-width: 240px;
+        grid-row: 1;
+      }
+
+      section {
+        padding: 55px 0;
+      }
+    }
+
   </style>
 </head>
+
 <body>
 
+  <!-- =================================
+       NAVIGATION
+  ================================= -->
+
   <header>
-    <h1>Rachel Beatty</h1>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <div class="navbar">
+
+      <a href="#" class="logo">Rachel Beatty</a>
+
+      <nav>
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#presentations">Presentations</a>
+        <a href="#cv">CV</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+    </div>
   </header>
 
-  <main class="container">
-    <section id="about" class="hero">
-      <h2>Hello, welcome to my site!</h2>
-      <p>My name is Rachel and I am a PhD student in Spanish Linguistics in the Department of Spanish and Portuguese at Georgetown Univeristy. My primary area of research is sociolinguistics with a focus on the southern cone of Latin America. I previously earned my bachelor's degree at West Chester Univeristy with a major in Spanish Language and Culture and minors in Italian and Linguistics. </p>
-      <a href="#contact" class="btn">Get in Touch</a>
+
+  <!-- =================================
+       HOMEPAGE
+  ================================= -->
+
+  <main>
+
+    <section class="hero">
+      <div class="container hero-content">
+
+        <div>
+          <h1>Rachel Beatty</h1>
+
+          <!-- EDIT: Academic title and affiliation -->
+
+          <h2>
+            Ph.D. Student in Spanish Linguistics |
+            Georgetown University
+          </h2>
+
+          <!-- EDIT: Short professional introduction -->
+
+          <p>
+            Welcome! I am a doctoral student in Spanish Linguistics
+            at Georgetown University. My research interests include
+            sociolinguistics, second language acquisition, and
+            language variation in Spanish, with a particular focus
+            on the Southern Cone of Latin America.
+          </p>
+
+          <a href="#research" class="button">
+            Explore My Research
+          </a>
+
+          <a href="#cv" class="button button-outline">
+            View My CV
+          </a>
+        </div>
+
+        <!-- EDIT: Upload your photo to GitHub and change the filename -->
+
+        <img
+          src="images/headshot.jpg"
+          alt="Professional headshot of Rachel Beatty"
+          class="headshot"
+        />
+
+      </div>
     </section>
 
-    <section id="projects" class="grid">
-      <div class="card">
-        <h3>FIFA World Cup 2026</h3>
-        <p>Given my interests in language in the context of culture and society, I was thrilled to be able to take part in the FIFA Club World Cup in 2025 as well as the FIFA World Cup 2026. Both summers I volunteered in my home city, Philadelphia. In 2025 I was a Human Rights and Sustainability Volunteer, whereas in 2026 I was a Media Operations and Services Volunteer. Both functional areas allowed me to interact with stakeholders such as, fans, teams, and the media.</p>
-        <a href="https://grad.georgetown.edu/2026/09/29/phd-student-volunteer-2026-fifa-world-cup/" target="_blank" rel="noopener noreferrer">Visit Grad Georgetown</a>
-      </div>
-      <div class="card">
-        <h3>‘Amaba hablar de sí mismo, el chabón’ Variación autorreferencial y posicionamiento discursivo en el streaming argentino: el uso de 1SG y 3SG</h3>
-        <p>During the fall semester of 2026, along with Víctor Fernández-Mallat, I attended the 55th Annual Meeting of the Linguistic Association of the Southwest the weekend of October 8 - 10 at Towson University. There we were able to present our project on Self-Referential Variation and Discursive Positioning in Argentinian Streaming, where we focues on the use of the 1st person singular and the 3rd person singular.</p>
+
+    <!-- =================================
+         ABOUT ME
+    ================================= -->
+
+    <section id="about">
+      <div class="container">
+
+        <h2 class="section-title">About Me</h2>
+
+        <div class="about-content">
+
+          <p>
+            My name is Rachel Beatty, and I am a Ph.D. student
+            in Spanish Linguistics in the Department of Spanish
+            and Portuguese at Georgetown University.
+          </p>
+
+          <p>
+            My primary academic interests lie in the relationship
+            between language, cognition, and society. I am
+            particularly interested in understanding how speakers
+            use linguistic variation to construct social meaning
+            and negotiate identity in interaction.
+          </p>
+
+          <p>
+            I previously earned my bachelor's degree at West
+            Chester University, where I majored in Spanish
+            Language and Culture and minored in Italian and
+            Linguistics.
+          </p>
+
+          <!-- EDIT: Add additional background, experiences, or interests -->
+
+        </div>
       </div>
     </section>
+
+
+    <!-- =================================
+         RESEARCH INTERESTS
+    ================================= -->
+
+    <section id="research" class="research-section">
+      <div class="container">
+
+        <h2 class="section-title">Research Interests</h2>
+
+        <p class="section-intro">
+          My research explores the relationship between linguistic
+          variation, social meaning, and language learning.
+          My interests include:
+        </p>
+
+        <div class="research-grid">
+
+          <div class="research-card">
+            <h3>Sociolinguistics</h3>
+            <p>
+              Language variation, sociolinguistic identity,
+              indexicality, and linguistic meaning in interaction.
+            </p>
+          </div>
+
+          <div class="research-card">
+            <h3>Spanish Linguistics</h3>
+            <p>
+              Spanish dialectology, Rioplatense Spanish,
+              linguistic variation, and language ideologies.
+            </p>
+          </div>
+
+          <div class="research-card">
+            <h3>Second Language Acquisition</h3>
+            <p>
+              L2 Spanish acquisition, speech production,
+              phonological development, and multilingualism.
+            </p>
+          </div>
+
+          <div class="research-card">
+            <h3>Language and Cognition</h3>
+            <p>
+              Psycholinguistics, speech planning, and the
+              cognitive processes underlying language production.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =================================
+         RESEARCH PROJECTS
+    ================================= -->
+
+    <section id="projects">
+      <div class="container">
+
+        <h2 class="section-title">Research Projects</h2>
+
+        <p class="section-intro">
+          Below are selected research projects and ongoing work.
+        </p>
+
+        <!-- PROJECT 1 -->
+
+        <div class="project">
+
+          <h3>
+            Self-Referential Variation and Discursive Positioning
+            in Argentine Streaming
+          </h3>
+
+          <div class="project-meta">
+            Sociolinguistics | 2026–Present
+          </div>
+
+          <p>
+            This project examines variation between first-person
+            singular and third-person singular self-reference
+            among Argentine streamers. It explores how speakers
+            use grammatical person to construct identities,
+            position themselves in discourse, and negotiate
+            social meaning in digital interaction.
+          </p>
+
+          <p>
+            <!-- EDIT: Add collaborators and research details -->
+            Collaborators: [Add names]
+          </p>
+
+          <!-- EDIT: Add a link to your presentation or paper -->
+
+          <a href="#">View Project / Presentation →</a>
+
+        </div>
+
+
+        <!-- PROJECT 2 -->
+
+        <div class="project">
+
+          <h3>
+            [Title of Research Project]
+          </h3>
+
+          <div class="project-meta">
+            [Research Area] | [Year]
+          </div>
+
+          <p>
+            [Describe your research question, methodology,
+            and primary findings or objectives.]
+          </p>
+
+          <a href="#">Read More →</a>
+
+        </div>
+
+
+        <!-- PROJECT 3 -->
+
+        <div class="project">
+
+          <h3>
+            [Title of Research Project]
+          </h3>
+
+          <div class="project-meta">
+            [Research Area] | [Year]
+          </div>
+
+          <p>
+            [Add a description of another ongoing or completed
+            research project.]
+          </p>
+
+          <a href="#">Read More →</a>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =================================
+         CONFERENCE PRESENTATIONS
+    ================================= -->
+
+    <section id="presentations" class="research-section">
+      <div class="container">
+
+        <h2 class="section-title">
+          Conference Presentations
+        </h2>
+
+        <ul class="academic-list">
+
+          <li>
+            <strong>
+              Beatty, R. [Add co-author if applicable].
+            </strong>
+            (2026).
+            <em>
+              'Amaba hablar de sí mismo, el chabón':
+              Variación autorreferencial y posicionamiento
+              discursivo en el streaming argentino.
+            </em>
+            55th Annual Meeting of the Linguistic Association
+            of the Southwest, Towson University.
+          </li>
+
+          <!-- EDIT: Add additional conference presentations -->
+
+          <li>
+            <strong>[Your Name].</strong> ([Year]).
+            <em>[Presentation Title].</em>
+            [Conference Name, Location].
+          </li>
+
+        </ul>
+
+      </div>
+    </section>
+
+
+    <!-- =================================
+         PUBLICATIONS
+    ================================= -->
+
+    <section id="publications">
+      <div class="container">
+
+        <h2 class="section-title">Publications</h2>
+
+        <p class="section-intro">
+          [Add peer-reviewed articles, book chapters,
+          proceedings, and other publications here.]
+        </p>
+
+        <ul class="academic-list">
+
+          <li>
+            [Author(s)]. ([Year]).
+            <em>[Article Title].</em>
+            [Journal Name, volume(issue), page numbers].
+            <a href="#">View Publication →</a>
+          </li>
+
+        </ul>
+
+      </div>
+    </section>
+
+
+    <!-- =================================
+         CV
+    ================================= -->
+
+    <section id="cv" class="cv-section">
+      <div class="container">
+
+        <h2 class="section-title">
+          Curriculum Vitae
+        </h2>
+
+        <div class="cv-box">
+
+          <p>
+            For additional information about my academic
+            background, education, research experience,
+            conference presentations, and teaching experience,
+            please consult my curriculum vitae.
+          </p>
+
+          <!-- EDIT: Upload your CV PDF to your GitHub repository.
+               Change the filename below if necessary. -->
+
+          <a
+            href="files/Rachel_Beatty_CV.pdf"
+            class="button"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View My CV (PDF)
+          </a>
+
+          <a
+            href="files/Rachel_Beatty_CV.pdf"
+            class="button button-outline"
+            download
+          >
+            Download CV
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =================================
+         TEACHING
+    ================================= -->
+
+    <section id="teaching">
+      <div class="container">
+
+        <h2 class="section-title">Teaching</h2>
+
+        <div class="teaching-content">
+
+          <p>
+            My teaching interests include Spanish language
+            instruction, second language acquisition, and
+            communicative approaches to language learning.
+          </p>
+
+          <p>
+            <!-- EDIT: Add courses taught, institutions, and teaching experience -->
+
+            <strong>Teaching Experience</strong>
+          </p>
+
+          <ul>
+            <li>
+              [Course Name] – [Institution] ([Semester/Year])
+            </li>
+
+            <li>
+              [Course Name] – [Institution] ([Semester/Year])
+            </li>
+          </ul>
+
+          <p style="margin-top: 20px;">
+            <!-- Optional: Link to teaching materials or philosophy -->
+
+            <a href="#">View Teaching Portfolio →</a>
+          </p>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =================================
+         PROFESSIONAL EXPERIENCE
+    ================================= -->
+
+    <section id="experience" class="research-section">
+      <div class="container">
+
+        <h2 class="section-title">
+          Professional Experience & Activities
+        </h2>
+
+        <div class="project">
+
+          <h3>FIFA World Cup 2026</h3>
+
+          <div class="project-meta">
+            Media Operations and Services Volunteer | 2026
+          </div>
+
+          <p>
+            Volunteered during the FIFA World Cup 2026 in
+            Philadelphia, supporting media operations and
+            services and interacting with stakeholders,
+            including fans, teams, and members of the media.
+          </p>
+
+          <a
+            href="https://grad.georgetown.edu/2026/09/29/phd-student-volunteer-2026-fifa-world-cup/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Read More at Georgetown → 
+          </a>
+
+        </div>
+
+        <div class="project">
+
+          <h3>FIFA Club World Cup 2025</h3>
+
+          <div class="project-meta">
+            Human Rights and Sustainability Volunteer | 2025
+          </div>
+
+          <p>
+            Volunteered in Philadelphia, contributing to
+            human rights and sustainability initiatives
+            during the FIFA Club World Cup.
+          </p>
+
+        </div>
+
+        <!-- EDIT: Add research assistantships, memberships,
+             awards, service, and other relevant experiences -->
+
+      </div>
+    </section>
+
+
+    <!-- =================================
+         CONTACT
+    ================================= -->
+
+    <section id="contact" class="contact-section">
+      <div class="container">
+
+        <h2 class="section-title">Contact</h2>
+
+        <p>
+          I welcome inquiries about my research, academic
+          collaborations, and professional opportunities.
+        </p>
+
+        <div class="contact-links">
+
+          <a href="mailto:rb1942@georgetown.edu">
+            Email
+          </a>
+
+          <!-- EDIT: Add your academic profile links -->
+
+          <a href="[Google Scholar URL]">
+            Google Scholar
+          </a>
+
+          <a href="[ORCID URL]">
+            ORCID
+          </a>
+
+          <a href="[Personal LinkedIn URL]">
+            LinkedIn
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
   </main>
 
-  <footer id="contact">
-    <p>Contact me at <a href="mailto:rb1942@georgetown.edu">rb1942@georgetown.edu</a></p>
-    <p>&copy; 2026 Rachel Beatty</p>
+
+  <!-- =================================
+       FOOTER
+  ================================= -->
+
+  <footer>
+    <p>
+      © 2026 Rachel Beatty | Georgetown University
+    </p>
+
+    <p>
+      Spanish Linguistics
+    </p>
   </footer>
 
 </body>
